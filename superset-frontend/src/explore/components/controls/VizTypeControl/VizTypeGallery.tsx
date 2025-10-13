@@ -585,6 +585,13 @@ export default function VizTypeGallery(props: VizTypeGalleryProps) {
     searchInputRef.current!.blur();
   }, []);
 
+  // Auto-focus the search input when the component mounts
+  useEffect(() => {
+    if (searchInputRef.current) {
+      searchInputRef.current.focus();
+    }
+  }, []);
+
   const clickSelector = useCallback(
     (selector: string, sectionId: string) => {
       if (isSearchFocused) {
