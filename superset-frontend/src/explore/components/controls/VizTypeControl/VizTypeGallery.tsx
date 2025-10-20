@@ -565,6 +565,14 @@ export default function VizTypeGallery(props: VizTypeGalleryProps) {
       });
   }, [searchInputValue, fuse]);
 
+  // Auto-focus the search input when the component mounts
+  useEffect(() => {
+    // We need to wait for the modal to open and then focus, so we put it in the microtask queue
+    queueMicrotask(() => {
+      searchInputRef.current?.focus();
+    });
+  }, []);
+
   const focusSearch = useCallback(() => {
     // "start searching" is actually a two-stage process.
     // When you first click on the search bar, the input is focused and nothing else happens.

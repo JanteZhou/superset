@@ -46,7 +46,7 @@ import SelectPageSize, {
   SelectPageSizeProps,
   SizeOption,
 } from './components/SelectPageSize';
-import SimplePagination from './components/Pagination';
+import Pagination from 'src/components/Pagination';
 import useSticky from './hooks/useSticky';
 import { PAGE_SIZE_OPTIONS } from '../consts';
 import { sortAlphanumericCaseInsensitive } from './utils/sortAlphanumericCaseInsensitive';
@@ -405,14 +405,14 @@ export default typedMemo(function DataTable<D extends object>({
       ) : null}
       {wrapStickyTable ? wrapStickyTable(renderTable) : renderTable()}
       {hasPagination && resultPageCount > 1 ? (
-        <SimplePagination
-          ref={paginationRef}
-          style={paginationStyle}
-          maxPageItemCount={maxPageItemCount}
-          pageCount={resultPageCount}
-          currentPage={resultCurrentPage}
-          onPageChange={resultOnPageChange}
-        />
+        <div ref={paginationRef} style={paginationStyle} className="dt-pagination">
+          <Pagination
+            totalPages={resultPageCount}
+            currentPage={resultCurrentPage + 1}
+            onChange={(p: number) => resultOnPageChange(p - 1)}
+            hideFirstAndLastPageLinks
+          />
+        </div>
       ) : null}
     </div>
   );
